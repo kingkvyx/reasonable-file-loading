@@ -11,7 +11,7 @@
 int main(void) {
 
     char* file_contents;
-    size_t len = Rfs_load_file("example-file.txt", &file_contents);
+    size_t len = Rfl_load_file("example-file.txt", &file_contents);
 
     printf("%s\nlength: %lld", file_contents, len);
 
