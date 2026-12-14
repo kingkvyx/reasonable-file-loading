@@ -32,9 +32,9 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <stdlib.h>
 
-size_t Rfl_load_file(char* file_name, char** p_return_value_destination);
+size_t Rfl_load_file(char* file_name, char** p_returned_string_destination);
 size_t Rfl_load_file_into_preallocated_memory(char* file_name, char* memory);
-size_t Rfl_get_file_contents_length(char* file_name);
+size_t Rfl_get_file_length(char* file_name);
 
 #endif /* RFL_H_ */
 
@@ -42,19 +42,19 @@ size_t Rfl_get_file_contents_length(char* file_name);
 
 /*
     TODO:
+    consider renaming p_returned_string_destination
     consider flipping around file_name with other parameters
-    consider renaming p_return_value_destination
 */
 
 #include <stdio.h>
 
-size_t Rfl_load_file(char* file_name, char** p_return_value_destination) {
+size_t Rfl_load_file(char* file_name, char** p_returned_string_destination) {
     char* file_contents_array;
     size_t file_contents_len;
 
     FILE* p_file = fopen(file_name, "rb"); /* read, binary */
     if (p_file == 0) {
-        *p_return_value_destination = 0;
+        *p_returned_string_destination = 0;
         return 0;
     }
 
@@ -73,7 +73,7 @@ size_t Rfl_load_file(char* file_name, char** p_return_value_destination) {
 
     fclose(p_file);
 
-    *p_return_value_destination = file_contents_array;
+    *p_returned_string_destination = file_contents_array;
     return file_contents_len;
 }
 
@@ -98,7 +98,7 @@ size_t Rfl_load_file_into_preallocated_memory(char* file_name, char* memory) {
     return file_contents_len;
 }
 
-size_t Rfl_get_file_contents_length(char* file_name) {
+size_t Rfl_get_file_length(char* file_name) {
     size_t file_contents_len;
 
     FILE* p_file = fopen(file_name, "rb"); /* read, binary */
