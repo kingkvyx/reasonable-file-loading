@@ -1,5 +1,5 @@
 ## how-to  
-you need to define `TIME_FUNCTION_IMPLEMENTATION` in one of your source files before you include the library.  
+you need to define `RFL_IMPLEMENTATION` in one of your source files before you include the library.  
 ```C
 #define RFL_IMPLEMENTATION
 #include "rfl.h"
