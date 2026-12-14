@@ -6,7 +6,7 @@ you need to define `RFL_IMPLEMENTATION` in one of your source files before you i
 ```
 
 
-functions  
+## functions
 ```C
 size_t Rfl_load_file(char* file_name, char** p_return_value_destination);
 size_t Rfl_load_file_into_preallocated_memory(char* file_name, char* memory);
